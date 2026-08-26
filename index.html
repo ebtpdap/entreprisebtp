@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>btp said - Services de Construction</title>
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---- RESET & BASE ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      color: #1e1e2a;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---- HEADER / NAV ---- */
+    header {
+      background: #0b2b3b;
+      color: #fff;
+      padding: 20px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .logo i {
+      color: #f1c40f;
+      margin-right: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: color 0.3s;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav ul li a:hover {
+      color: #f1c40f;
+      border-bottom-color: #f1c40f;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, #1a3a4a 0%, #0f2a36 100%);
+      color: #fff;
+      padding: 70px 0 60px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 i {
+      color: #f1c40f;
+      margin-right: 12px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f1c40f;
+      color: #1e1e2a;
+      padding: 14px 40px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn i {
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background: #e0b50b;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f1c40f;
+      color: #f1c40f;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #f1c40f;
+      color: #1e1e2a;
+    }
+
+    /* ---- SECTION SERVICES ---- */
+    .services {
+      padding: 70px 0;
+      background: #ffffff;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .section-title i {
+      color: #f1c40f;
+      margin-right: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    .grid-services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #fafafa;
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transition: all 0.3s;
+      border-left: 6px solid #f1c40f;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.10);
+    }
+
+    .service-card i {
+      font-size: 3rem;
+      color: #0b2b3b;
+      margin-bottom: 20px;
+      background: #f1c40f;
+      padding: 15px;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      line-height: 50px;
+      text-align: center;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #3d3d4a;
+      font-size: 0.98rem;
+    }
+
+    /* ---- SECTION RÉALISATIONS (GALERIE) ---- */
+    .realisations {
+      background: #eef2f5;
+      padding: 70px 0;
+    }
+
+    .grid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .gallery-item {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.10);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item .info {
+      padding: 18px 20px;
+    }
+
+    .gallery-item .info h4 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+    .gallery-item .info p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* ---- SECTION CONTACT / DEVIS ---- */
+    .contact {
+      padding: 70px 0;
+      background: #ffffff;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .contact-infos {
+      flex: 1 1 300px;
+    }
+
+    .contact-infos h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-infos p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .contact-infos i {
+      color: #f1c40f;
+      width: 30px;
+      margin-right: 10px;
+    }
+
+    .contact-form {
+      flex: 2 1 400px;
+      background: #f9f9fc;
+      padding: 30px 35px;
+      border-radius: 24px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .contact-form label {
+      font-weight: 600;
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 30px;
+      font-size: 1rem;
+      transition: 0.3s;
+      background: #fff;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #f1c40f;
+      box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.2);
+    }
+
+    .contact-form textarea {
+      border-radius: 20px;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form .btn {
+      margin-top: 20px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.2rem;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: #0b2b3b;
+      color: #cdd8de;
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+
+    footer .socials {
+      margin: 20px 0 15px;
+    }
+
+    footer .socials a {
+      color: #fff;
+      font-size: 1.8rem;
+      margin: 0 15px;
+      transition: 0.3s;
+    }
+
+    footer .socials a:hover {
+      color: #f1c40f;
+    }
+
+    footer p {
+      opacity: 0.7;
+      font-size: 0.95rem;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .header-flex {
+        flex-direction: column;
+        gap: 15px;
+      }
+      nav ul {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .btn {
+        padding: 12px 28px;
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .contact-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      <i class="fas fa-hard-hat"></i>btp said
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1><i class="fas fa-building"></i> Bâtiment &amp; Travaux Publics</h1>
+    <p>Des solutions clés en main pour vos projets de construction, rénovation et génie civil. Qualité, sécurité et innovation à chaque étape.</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn"><i class="fas fa-pen-ruler"></i> Demander un devis</a>
+      <a href="#services" class="btn btn-outline"><i class="fas fa-chevron-circle-right"></i> Nos prestations</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-tools"></i> Nos services BTP</h2>
+    <p class="section-sub">De la fondation à la toiture, nous couvrons l'ensemble des métiers du bâtiment et des travaux publics.</p>
+    <div class="grid-services">
+      <div class="service-card">
+        <i class="fas fa-drafting-compass"></i>
+        <h3>Études &amp; Conception</h3>
+        <p>Avant-projets, plans architecturaux, études de structure et assistance à maîtrise d'ouvrage.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-tractor"></i>
+        <h3>Terrassement &amp; VRD</h3>
+        <p>Préparation de sol, voirie, réseaux divers, assainissement et aménagements extérieurs.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-home"></i>
+        <h3>Construction neuve</h3>
+        <p>Maisons individuelles, immeubles collectifs, locaux industriels et commerciaux.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-hammer"></i>
+        <h3>Rénovation &amp; Réhabilitation</h3>
+        <p>Rénovation énergétique, ravalement, agrandissement, mise aux normes.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-water"></i>
+        <h3>Plomberie &amp; Électricité</h3>
+        <p>Installations sanitaires, chauffage, climatisation, électricité générale et domotique.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-hard-hat"></i>
+        <h3>Gestion de chantier</h3>
+        <p>Coordination, planning, sécurité, contrôle qualité et livraison dans les délais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section class="realisations" id="realisations">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-images"></i> Nos réalisations</h2>
+    <p class="section-sub">Quelques projets récents qui témoignent de notre savoir-faire et de notre engagement.</p>
+    <div class="grid-gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400&h=300&fit=crop&crop=center" alt="Chantier construction">
+        <div class="info">
+          <h4>Résidence Les Terrasses</h4>
+          <p>Livraison 2025 · 52 logements</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400&h=300&fit=crop&crop=center" alt="Pont travaux publics">
+        <div class="info">
+          <h4>Pont de la Vallée</h4>
+          <p>Génie civil · 180 m de portée</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112feb4397?w=400&h=300&fit=crop&crop=center" alt="Rénovation industriel">
+        <div class="info">
+          <h4>Usine EcoTech</h4>
+          <p>Réhabilitation complète</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1577650878702-6a1d7e8d5b11?w=400&h=300&fit=crop&crop=center" alt="Maison individuelle">
+        <div class="info">
+          <h4>Villa Oasis</h4>
+          <p>Construction neuve haut de gamme</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / DEVIS -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-envelope"></i> Demande de devis</h2>
+    <p class="section-sub">Parlons de votre projet. Remplissez le formulaire, nous vous répondrons sous 24h.</p>
+    <div class="contact-flex">
+      <div class="contact-infos">
+        <h3><i class="fas fa-phone-alt" style="color:#f1c40f;"></i> Contactez-nous</h3>
+        <p><i class="fas fa-map-pin"></i> secteur 15/banfora</p>
+        <p><i class="fas fa-phone"></i> +22654263641</p>
+        <p><i class="fas fa-envelope"></i> contact@btppro.fr</p>
+        <p><i class="fas fa-clock"></i> Lundi - Vendredi : 8h - 18h</p>
+        <p style="margin-top:25px; background:#f1c40f; color:#1e1e2a; padding:12px 20px; border-radius:40px; display:inline-block; font-weight:600;">
+          <i class="fas fa-certificate"></i> Qualibat &amp; RGE
+        </p>
+      </div>
+      <div class="contact-form">
+        <form action="#" method="post">
+          <label for="nom"><i class="fas fa-user"></i> Nom / Société</label>
+          <input type="text" id="nom" placeholder="Votre nom ou société" required>
+
+          <label for="email"><i class="fas fa-at"></i> Email</label>
+          <input type="email" id="email" placeholder="exemple@domaine.fr" required>
+
+          <label for="tel"><i class="fas fa-phone"></i> Téléphone</label>
+          <input type="tel" id="tel" placeholder="+226 XX XX XX XX">
+
+          <label for="message"><i class="fas fa-comment"></i> Détails du projet</label>
+          <textarea id="message" placeholder="Type de travaux, surface, budget approximatif, délais..."></textarea>
+
+          <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Envoyer la demande</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo" style="font-size:1.8rem; color:#fff;">
+      <i class="fas fa-hard-hat"></i> btp said
+    </div>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 BTP Pro - Tous droits réservés. | <i class="fas fa-shield-alt"></i> Sécurité &amp; conformité</p>
+  </div>
+</footer>
+
+</body>
+</html>
